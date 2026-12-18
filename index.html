@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sima Bhauju 🎀</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  color: #743653;
+  background: linear-gradient(135deg,#ffe1ee,#f9c5dc,#fff0f6);
+  overflow-x: hidden;
+}
+.card {
+  background: rgba(255,255,255,.88);
+  padding: 30px 22px;
+  border-radius: 25px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 12px 35px #c77b9b55;
+}
+h1 { color: #d64f87; font-size: 30px; }
+.gift { font-size: 85px; margin: 15px; }
+p { line-height: 1.7; }
+button {
+  background: linear-gradient(135deg,#f05b98,#d83d7b);
+  color: white;
+  border: none;
+  padding: 16px 25px;
+  border-radius: 35px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 15px #d83d7b55;
+}
+button:active { transform: scale(.96); }
+#surprise { display: none; animation: pop .7s ease; }
+.heart {
+  position: fixed;
+  bottom: -30px;
+  animation: float 5s linear infinite;
+  pointer-events: none;
+}
+@keyframes float {
+  to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+@keyframes pop {
+  from { opacity: 0; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1); }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div id="intro">
+    <div class="gift">🎂🎀</div>
+    <h1>Happy Birthday!</h1>
+    <h2>Dear Sima Bhauju 💗</h2>
+    <p>
+      Today is a special day... or is it? 🤭
+      <br>
+      I've prepared something special just for you!
+    </p>
+    <p>Are you ready for your surprise? 🎁</p>
+    <button onclick="openSurprise()">Open Your Surprise 🎁</button>
+  </div>
+
+  <div id="surprise">
+    <div class="gift">🤣🎉</div>
+    <h1>WAIT A SECOND!!!</h1>
+    <h2>I KNOW TODAY IS NOT YOUR BIRTHDAY! 😂</h2>
+    <p>
+      You really thought I made this whole website
+      for your birthday? 🤣
+    </p>
+    <h1>HAHAHA BHAUJU! 😜</h1>
+    <p>
+      IT'S JUST A PRANK BY UJWAL! ❤️
+      <br><br>
+      But honestly, you deserve happiness,
+      laughter and endless smiles every day.
+      <br><br>
+      Stay blessed, Sima Bhauju! 🌸
+    </p>
+    <div style="font-size:35px">😂❤️🌷🎊</div>
+  </div>
+</div>
+
+<script>
+function openSurprise() {
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("surprise").style.display = "block";
+
+  for (let i = 0; i < 35; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = ["❤️","💗","🎉","😂","✨"][Math.floor(Math.random()*5)];
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (3+Math.random()*4) + "s";
+    heart.style.fontSize = (18+Math.random()*20) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+  }
+}
+</script>
+
+</body>
+</html>
