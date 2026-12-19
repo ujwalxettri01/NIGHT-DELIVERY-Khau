@@ -1,116 +1,1160 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For Sima Bhauju 🎀</title>
+
+<title>KHAU | Night Food Delivery</title>
+
 <style>
-* { box-sizing: border-box; }
+
+/* ================= GENERAL ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --orange: #ff851b;
+    --black: #080808;
+    --card: #171717;
+    --white: #ffffff;
+}
+
 body {
-  margin: 0;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  font-family: Arial, sans-serif;
-  text-align: center;
-  color: #743653;
-  background: linear-gradient(135deg,#ffe1ee,#f9c5dc,#fff0f6);
-  overflow-x: hidden;
+    background: var(--black);
+    color: var(--white);
+    font-family: Arial, sans-serif;
 }
-.card {
-  background: rgba(255,255,255,.88);
-  padding: 30px 22px;
-  border-radius: 25px;
-  max-width: 420px;
-  width: 100%;
-  box-shadow: 0 12px 35px #c77b9b55;
+
+.orange {
+    color: var(--orange);
 }
-h1 { color: #d64f87; font-size: 30px; }
-.gift { font-size: 85px; margin: 15px; }
-p { line-height: 1.7; }
-button {
-  background: linear-gradient(135deg,#f05b98,#d83d7b);
-  color: white;
-  border: none;
-  padding: 16px 25px;
-  border-radius: 35px;
-  font-size: 17px;
-  font-weight: bold;
-  cursor: pointer;
-  box-shadow: 0 5px 15px #d83d7b55;
+
+button, input, textarea {
+    font-family: inherit;
 }
-button:active { transform: scale(.96); }
-#surprise { display: none; animation: pop .7s ease; }
-.heart {
-  position: fixed;
-  bottom: -30px;
-  animation: float 5s linear infinite;
-  pointer-events: none;
+
+/* ================= HEADER ================= */
+
+header {
+    background: #111;
+    padding: 15px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #333;
 }
-@keyframes float {
-  to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 27px;
+    font-weight: bold;
+    color: var(--orange);
 }
-@keyframes pop {
-  from { opacity: 0; transform: scale(.7); }
-  to { opacity: 1; transform: scale(1); }
+
+.logo span {
+    color: white;
 }
+
+.logo img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--orange);
+}
+
+/* ================= HERO ================= */
+
+.hero {
+    min-height: 540px;
+    display: flex;
+    align-items: center;
+    padding: 70px 9%;
+
+    background:
+    linear-gradient(90deg, #080808 15%, #080808bb),
+    url("khau-logo.jpeg")
+    center/cover;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 7vw, 76px);
+    line-height: 1.1;
+}
+
+.hero p {
+    color: #ccc;
+    margin: 25px 0;
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 25px;
+    background: var(--orange);
+    color: black;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+/* ================= SECTIONS ================= */
+
+section {
+    padding: 70px 7%;
+}
+
+.heading {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #aaa;
+    margin-bottom: 35px;
+}
+
+.about {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    line-height: 1.9;
+    color: #ccc;
+}
+
+/* ================= SEARCH ================= */
+
+.search-box {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.search-box input {
+    width: min(100%, 400px);
+    padding: 14px;
+    background: #191919;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 6px;
+    outline: none;
+}
+
+.search-box input:focus {
+    border-color: var(--orange);
+}
+
+/* ================= MENU ================= */
+
+.menu-grid {
+    display: grid;
+    grid-template-columns:
+    repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.item {
+    background: var(--card);
+    border: 1px solid #303030;
+    border-radius: 10px;
+    padding: 22px;
+    transition: .3s;
+}
+
+.item:hover {
+    transform: translateY(-5px);
+    border-color: var(--orange);
+}
+
+.item h3 {
+    margin-bottom: 10px;
+    font-size: 19px;
+}
+
+.item p {
+    color: #aaa;
+    font-size: 13px;
+    margin-bottom: 17px;
+}
+
+.item-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.price {
+    color: var(--orange);
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.add {
+    background: var(--orange);
+    color: black;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.add:hover {
+    background: white;
+}
+
+/* ================= CART ================= */
+
+.cart {
+    max-width: 850px;
+    margin: auto;
+    padding: 25px;
+    background: var(--card);
+    border: 1px solid #333;
+    border-radius: 10px;
+}
+
+.cart-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #333;
+}
+
+.qty {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.qty button {
+    background: #333;
+    color: white;
+    padding: 7px 12px;
+    border: none;
+    cursor: pointer;
+}
+
+.remove {
+    color: #ff7777;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.total {
+    text-align: right;
+    color: var(--orange);
+    font-size: 25px;
+    font-weight: bold;
+    margin-top: 22px;
+}
+
+/* ================= CHECKOUT ================= */
+
+.checkout {
+    max-width: 650px;
+    margin: auto;
+    background: var(--card);
+    padding: 28px;
+    border: 1px solid #333;
+    border-radius: 10px;
+}
+
+.checkout h3 {
+    margin: 20px 0 12px;
+}
+
+.checkout input[type="text"],
+.checkout input[type="tel"],
+.checkout textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 9px 0;
+    background: #222;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 5px;
+    outline: none;
+}
+
+.checkout input:focus,
+.checkout textarea:focus {
+    border-color: var(--orange);
+}
+
+.payment-option {
+    display: block;
+    background: #222;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.payment-option input {
+    accent-color: var(--orange);
+    margin-right: 10px;
+}
+
+#message {
+    color: var(--orange);
+    margin-top: 18px;
+    line-height: 1.6;
+}
+
+/* ================= FOOTER ================= */
+
+footer {
+    background: #111;
+    text-align: center;
+    padding: 40px 15px;
+    color: #aaa;
+    line-height: 2;
+}
+
+footer strong {
+    color: var(--orange);
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width: 700px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 14px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 430px;
+        padding: 50px 6%;
+    }
+
+    section {
+        padding: 50px 5%;
+    }
+
+    .cart-row {
+        flex-wrap: wrap;
+    }
+
+    .heading {
+        font-size: 29px;
+    }
+
+}
+
 </style>
 </head>
+
 <body>
 
-<div class="card">
-  <div id="intro">
-    <div class="gift">🎂🎀</div>
-    <h1>Happy Birthday!</h1>
-    <h2>Dear Sima Bhauju 💗</h2>
-    <p>
-      Today is a special day... or is it? 🤭
-      <br>
-      I've prepared something special just for you!
-    </p>
-    <p>Are you ready for your surprise? 🎁</p>
-    <button onclick="openSurprise()">Open Your Surprise 🎁</button>
-  </div>
+<!-- ================= HEADER ================= -->
 
-  <div id="surprise">
-    <div class="gift">🤣🎉</div>
-    <h1>WAIT A SECOND!!!</h1>
-    <h2>I KNOW TODAY IS NOT YOUR BIRTHDAY! 😂</h2>
-    <p>
-      You really thought I made this whole website
-      for your birthday? 🤣
+<header>
+
+    <div class="logo">
+
+        <img src="khau-logo.jpeg" alt="KHAU Logo">
+
+        KHAU<span>.</span>
+
+    </div>
+
+    <nav>
+
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#veg">Veg</a>
+        <a href="#nonveg">Non-Veg</a>
+        <a href="#drinks">Drinks</a>
+        <a href="#cart">Cart 🛒</a>
+       
+
+    </nav>
+
+</header>
+
+
+<!-- ================= HOME ================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>
+            HUNGRY AFTER
+            <br>
+            <span class="orange">DARK?</span>
+        </h1>
+
+        <p>
+            बिराटनगरको चिसो रात, सुनसान गल्ली अनि तिम्रो याद… ❤️  
+निद्रा लागोस् नलागोस्, भोकले भने सताउँछ नि!  
+तिमी बस् मुस्कुराऊ, रातको स्वाद बोकेर KHAU आउँछ नि! 🌙
+        </p>
+
+        <a href="#veg" class="btn">
+            EXPLORE MENU →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+
+<section id="about">
+
+    <h2 class="heading">
+        ABOUT <span class="orange">KHAU</span>
+    </h2>
+
+    <p class="about">
+
+        KHAU is your favourite late-night food destination.
+
+        We bring delicious vegetarian and non-vegetarian
+        dishes closer to you.
+
+        Whether you are hungry during the day or craving
+        something special at night, KHAU is here to make
+        your food experience memorable.
+
+        As you all know {BHOK JAHAA, KHAU TEHAA}
+
+        Serving Biratnagar, Nepal.
+
     </p>
-    <h1>HAHAHA BHAUJU! 😜</h1>
-    <p>
-      IT'S JUST A PRANK BY UJWAL! ❤️
-      <br><br>
-      But honestly, you deserve happiness,
-      laughter and endless smiles every day.
-      <br><br>
-      Stay blessed, Sima Bhauju! 🌸
+
+</section>
+
+
+<!-- ================= VEG MENU ================= -->
+
+<section id="veg">
+
+    <h2 class="heading">
+        VEG <span class="orange">MENU</span>
+    </h2>
+
+    <p class="subtitle">
+        Fresh and delicious vegetarian dishes
     </p>
-    <div style="font-size:35px">😂❤️🌷🎊</div>
-  </div>
-</div>
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="vegSearch"
+            placeholder="Search vegetarian food..."
+            oninput="searchMenu('veg')"
+        >
+
+    </div>
+
+    <div class="menu-grid" id="vegMenu"></div>
+
+</section>
+
+
+<!-- ================= NON VEG MENU ================= -->
+
+<section id="nonveg">
+
+    <h2 class="heading">
+        NON-VEG <span class="orange">MENU</span>
+    </h2>
+
+    <p class="subtitle">
+        Delicious dishes for food lovers
+    </p>
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="nonvegSearch"
+            placeholder="Search non-veg food..."
+            oninput="searchMenu('nonveg')"
+        >
+
+    </div>
+
+    <div class="menu-grid" id="nonvegMenu"></div>
+
+</section>
+
+
+<!-- ================= DRINKS ================= -->
+
+<section id="drinks">
+
+    <h2 class="heading">
+        DRINKS & <span class="orange">BEVERAGES</span>
+    </h2>
+
+    <p class="subtitle">
+        Refresh yourself with your favourites
+    </p>
+
+    <div class="menu-grid" id="drinksMenu"></div>
+
+</section>
+
+
+<!-- ================= SHOPPING CART ================= -->
+
+<section id="cart">
+
+    <h2 class="heading">
+        YOUR <span class="orange">CART 🛒</span>
+    </h2>
+
+    <p class="subtitle">
+        Review your selected items
+    </p>
+
+    <div class="cart">
+
+        <div id="cartItems">
+            Your cart is empty.
+        </div>
+
+        <div class="total">
+
+            Total: NPR
+            <span id="total">0</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CHECKOUT ================= -->
+
+<section id="contact">
+
+    <h2 class="heading">
+        CHECK <span class="orange">OUT</span>
+    </h2>
+
+    <p class="subtitle">
+        Enter your delivery information
+    </p>
+
+    <div class="checkout">
+
+        <h3>Customer Information</h3>
+
+        <input
+            type="text"
+            id="customer"
+            placeholder="Your full name"
+        >
+
+        <input
+            type="tel"
+            id="phone"
+            placeholder="Your phone number"
+        >
+
+        <textarea
+            id="address"
+            rows="3"
+            placeholder="Your complete delivery address"
+        ></textarea>
+
+
+        <h3>Choose Payment Method</h3>
+
+        <label class="payment-option">
+
+            <input
+                type="radio"
+                name="payment"
+                value="eSewa"
+            >
+
+            eSewa
+
+        </label>
+
+
+        <label class="payment-option">
+
+            <input
+                type="radio"
+                name="payment"
+                value="Khalti"
+            >
+
+            Khalti
+
+        </label>
+
+
+        <label class="payment-option">
+
+            <input
+                type="radio"
+                name="payment"
+                value="Bank Transfer"
+            >
+
+            Bank Transfer
+
+        </label>
+
+
+        <label class="payment-option">
+
+            <input
+                type="radio"
+                name="payment"
+                value="Cash on Delivery"
+            >
+
+            Cash on Delivery
+
+        </label>
+
+
+        <button
+            class="btn"
+            style="width:100%;margin-top:20px"
+            onclick="placeOrder()"
+        >
+
+            PLACE ORDER →
+
+        </button>
+
+
+        <p id="message"></p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <h2 style="color:#ff851b">
+        KHAU.
+    </h2>
+
+    <p>
+        GOOD FOOD. LATE NIGHTS. GREAT TASTE.
+    </p>
+
+    <p>
+        Biratnagar, Nepal
+    </p>
+
+    <p>
+        Contact: +977-9812313624
+    </p>
+    
+    <p>
+        FOUNDER: <strong>KUSHAL PANDEU</strong> 
+        </p>
+       <p> CO-FOUNDER: <strong> Mr.UJJWAL</strong>
+    </p>
+
+    <p>
+        © 2026 KHAU. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+<!-- ================= JAVASCRIPT ================= -->
 
 <script>
-function openSurprise() {
-  document.getElementById("intro").style.display = "none";
-  document.getElementById("surprise").style.display = "block";
 
-  for (let i = 0; i < 35; i++) {
-    const heart = document.createElement("div");
-    heart.className = "heart";
-    heart.innerHTML = ["❤️","💗","🎉","😂","✨"][Math.floor(Math.random()*5)];
-    heart.style.left = Math.random()*100 + "vw";
-    heart.style.animationDuration = (3+Math.random()*4) + "s";
-    heart.style.fontSize = (18+Math.random()*20) + "px";
-    document.body.appendChild(heart);
-    setTimeout(() => heart.remove(), 7000);
-  }
+
+// ================= MENU ITEMS =================
+
+const menus = {
+
+    veg: [
+
+        ["Veg Momo",140],
+        ["Paneer Momo",200],
+        ["Veg Chowmein",150],
+        ["Veg Fried Rice",180],
+        ["Paneer Chilli",280],
+        ["Mushroom Chilli",250],
+        ["Veg Burger",180],
+        ["French Fries",130],
+        ["Paneer Butter Masala",350],
+        ["Dal Fry",180],
+        ["Veg Thali",250],
+        ["Aloo Paratha",130],
+        ["Chana Masala",170],
+        ["Mix Veg Curry",220],
+        ["Veg Sandwich",150],
+        ["Cheese Pizza",400],
+        ["Mushroom Pizza",450],
+        ["Veg Spring Roll",160],
+        ["Paneer Tikka",350],
+        ["Veg Biryani",250]
+
+    ],
+
+
+    nonveg: [
+
+        ["Chicken Momo",180],
+        ["Buff Momo",170],
+        ["Chicken Chowmein",200],
+        ["Buff Chowmein",190],
+        ["Chicken Fried Rice",220],
+        ["Chicken Chilli",300],
+        ["Chicken Burger",250],
+        ["Chicken Pizza",500],
+        ["Chicken Sekuwa",350],
+        ["Chicken Biryani",300],
+        ["Chicken Thali",350],
+        ["Chicken Wings",280],
+        ["Chicken Roast",400],
+        ["Chicken Curry",320],
+        ["Buff Chilli",280],
+        ["Buff Sekuwa",350],
+        ["Chicken Sandwich",220],
+        ["Chicken Sausage",180],
+        ["Fish Fry",350],
+        ["Chicken Lollipop",300]
+
+    ],
+
+
+    drinks: [
+
+        ["Coca Cola",80],
+        ["Fanta",80],
+        ["Sprite",80],
+        ["Mineral Water",40],
+        ["Umanga",100],
+        ["Red Lebel",8000],
+        ["Ghar Chuwa per glass",80],
+        ["challenger",2554],
+        ["Surya Churot",40],
+        ["Shikhar Ice",30],
+        ["Redbull",250],
+        ["8848",1500],
+        ["Gorkha BEER",380]
+
+    ]
+
+};
+
+
+// ================= SHOPPING CART DATA =================
+
+let cart = [];
+
+
+// ================= DISPLAY MENU =================
+
+function showMenu(category, elementId) {
+
+    const container =
+        document.getElementById(elementId);
+
+    container.innerHTML = "";
+
+    menus[category].forEach((item) => {
+
+        const card = document.createElement("div");
+
+        card.className = "item";
+
+
+        const name = document.createElement("h3");
+
+        name.textContent = item[0];
+
+
+        const description =
+            document.createElement("p");
+
+        description.textContent =
+            "Freshly prepared and delicious.";
+
+
+        const bottom =
+            document.createElement("div");
+
+        bottom.className = "item-bottom";
+
+
+        const price =
+            document.createElement("span");
+
+        price.className = "price";
+
+        price.textContent =
+            "Rs. " + item[1];
+
+
+        const button =
+            document.createElement("button");
+
+        button.className = "add";
+
+        button.textContent = "+ ADD";
+
+        button.onclick = function() {
+
+            addToCart(item[0], item[1]);
+
+        };
+
+
+        bottom.append(price, button);
+
+        card.append(name, description, bottom);
+
+        container.append(card);
+
+    });
+
 }
+
+
+// ================= LOAD MENUS =================
+
+showMenu("veg", "vegMenu");
+
+showMenu("nonveg", "nonvegMenu");
+
+showMenu("drinks", "drinksMenu");
+
+
+// ================= SEARCH MENU =================
+
+function searchMenu(category) {
+
+    const searchId =
+        category === "veg"
+        ? "vegSearch"
+        : "nonvegSearch";
+
+    const containerId =
+        category === "veg"
+        ? "vegMenu"
+        : "nonvegMenu";
+
+    const searchText =
+        document.getElementById(searchId)
+        .value.toLowerCase();
+
+    showMenu(category, containerId);
+
+    const cards =
+        document.getElementById(containerId)
+        .children;
+
+    Array.from(cards).forEach(card => {
+
+        const name =
+            card.querySelector("h3")
+            .textContent.toLowerCase();
+
+        card.style.display =
+            name.includes(searchText)
+            ? "block"
+            : "none";
+
+    });
+
+}
+
+
+// ================= ADD TO CART =================
+
+function addToCart(name, price) {
+
+    const existing =
+        cart.find(item => item.name === name);
+
+    if (existing) {
+
+        existing.qty++;
+
+    } else {
+
+        cart.push({
+
+            name: name,
+
+            price: price,
+
+            qty: 1
+
+        });
+
+    }
+
+    updateCart();
+
+}
+
+
+// ================= UPDATE CART =================
+
+function updateCart() {
+
+    const container =
+        document.getElementById("cartItems");
+
+    container.innerHTML = "";
+
+    let total = 0;
+
+
+    if (cart.length === 0) {
+
+        container.textContent =
+            "Your cart is empty.";
+
+    }
+
+
+    cart.forEach((item, index) => {
+
+        const subtotal =
+            item.price * item.qty;
+
+        total += subtotal;
+
+
+        const row =
+            document.createElement("div");
+
+        row.className = "cart-row";
+
+
+        const name =
+            document.createElement("span");
+
+        name.textContent =
+            item.name + " - Rs. " + subtotal;
+
+
+        const controls =
+            document.createElement("div");
+
+        controls.className = "qty";
+
+
+        const minus =
+            document.createElement("button");
+
+        minus.textContent = "-";
+
+        minus.onclick = function() {
+
+            changeQty(index, -1);
+
+        };
+
+
+        const quantity =
+            document.createElement("span");
+
+        quantity.textContent =
+            item.qty;
+
+
+        const plus =
+            document.createElement("button");
+
+        plus.textContent = "+";
+
+        plus.onclick = function() {
+
+            changeQty(index, 1);
+
+        };
+
+
+        const remove =
+            document.createElement("button");
+
+        remove.className = "remove";
+
+        remove.textContent = "Remove";
+
+        remove.onclick = function() {
+
+            cart.splice(index, 1);
+
+            updateCart();
+
+        };
+
+
+        controls.append(
+            minus,
+            quantity,
+            plus,
+            remove
+        );
+
+        row.append(name, controls);
+
+        container.append(row);
+
+    });
+
+
+    document.getElementById("total")
+    .textContent = total;
+
+}
+
+
+// ================= CHANGE QUANTITY =================
+
+function changeQty(index, amount) {
+
+    cart[index].qty += amount;
+
+    if (cart[index].qty <= 0) {
+
+        cart.splice(index, 1);
+
+    }
+
+    updateCart();
+
+}
+
+
+// ================= PLACE ORDER =================
+
+function placeOrder() {
+
+    const name =
+        document.getElementById("customer")
+        .value.trim();
+
+    const phone =
+        document.getElementById("phone")
+        .value.trim();
+
+    const address =
+        document.getElementById("address")
+        .value.trim();
+
+    const payment =
+        document.querySelector(
+            'input[name="payment"]:checked'
+        );
+
+    const message =
+        document.getElementById("message");
+
+
+    if (cart.length === 0) {
+
+        message.textContent =
+            "Please add food items to your cart.";
+
+        return;
+
+    }
+
+
+    if (!name || !phone || !address || !payment) {
+
+        message.textContent =
+            "Please complete all details and select payment.";
+
+        return;
+
+    }
+
+
+    const total =
+        cart.reduce((sum, item) => {
+
+            return sum + item.price * item.qty;
+
+        }, 0);
+
+
+    message.textContent =
+        "Demo order prepared successfully! " +
+        "Customer: " + name +
+        " | Total: NPR " + total +
+        " | Payment: " + payment.value +
+        ". No actual order or payment has been submitted.";
+
+}
+
+
 </script>
 
 </body>
